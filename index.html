@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111315">
+<title>Home Control</title>
+<style>
+:root{--bg:#111315;--panel:#1b1e21;--panel2:#22262a;--gold:#c9a96e;--muted:#aab0b5;--white:#f5f4f0;--line:#34393e}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#101214,#1a1d20);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:4px 4px 18px;margin-bottom:18px}
+.brand{font-size:13px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);margin:5px 0 0;font-weight:600;letter-spacing:.02em}
+.datetime{text-align:right}.time{font-size:clamp(25px,4vw,36px);font-weight:600;font-variant-numeric:tabular-nums}.date{color:var(--muted);font-size:13px;margin-top:3px}
+.grid{display:grid;grid-template-columns:1.15fr 1.15fr .9fr;gap:14px}
+.panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 8px 24px #0003;min-width:0}
+.panel h2{margin:0 0 13px;color:var(--gold);font-size:12px;letter-spacing:.16em;font-weight:700}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.zone{background:#11141680;border:1px solid #34393e;border-radius:12px;padding:11px 12px;min-height:66px}
+.zone strong{display:block;font-size:14px;font-weight:600}.zone span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.zone.wide{grid-column:span 2}
+.launch{display:flex;align-items:center;gap:12px;width:100%;text-decoration:none;color:var(--white);background:#11141680;border:1px solid #34393e;border-radius:12px;padding:12px;margin:8px 0;min-height:58px}
+.launch:active{background:#30353a}
+.icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#c9a96e1a;color:var(--gold);font-size:19px;flex:0 0 auto}
+.launch b{display:block;font-size:14px}.launch small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.note{color:var(--muted);font-size:11px;line-height:1.45;margin:12px 2px 0}
+.footer{color:#777f86;text-align:center;font-size:10px;letter-spacing:.08em;margin:17px 0 2px}
+@media(max-width:760px){body{padding:14px}.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}header{align-items:flex-start;flex-direction:column}.datetime{text-align:left}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">FAMILY HOME</div><h1>Home Control</h1></div>
+ <div class="datetime"><div class="time" id="clock">--:--</div><div class="date" id="date">Loading date…</div></div>
+</header>
+<main class="grid">
+ <section class="panel">
+  <h2>HIVE · HEATING</h2>
+  <div class="zones">
+   <div class="zone"><strong>Hallway</strong><span>Hive · Zone 1</span></div>
+   <div class="zone"><strong>Upper floors</strong><span>Hive · Zone 2</span></div>
+  </div>
+  <a class="launch" href="shortcuts://run-shortcut?name=Open%20Hive"><span class="icon">♨</span><span><b>Open Hive</b><small>Heating and hot water</small></span></a>
+ </section>
+ <section class="panel">
+  <h2>WUNDASMART · GROUND FLOOR</h2>
+  <div class="zones">
+   <div class="zone"><strong>Family Room</strong><span>Wunda heating zone</span></div>
+   <div class="zone"><strong>Lounge</strong><span>Wunda heating zone</span></div>
+   <div class="zone wide"><strong>Utility Room</strong><span>Wunda heating zone</span></div>
+  </div>
+  <a class="launch" href="shortcuts://run-shortcut?name=Open%20WundaSmart"><span class="icon">♨</span><span><b>Open WundaSmart</b><small>Room temperatures and schedules</small></span></a>
+ </section>
+ <section class="panel">
+  <h2>HOME SYSTEMS</h2>
+  <a class="launch" href="shortcuts://run-shortcut?name=Open%20Sonos"><span class="icon">♫</span><span><b>Sonos</b><small>Music and speakers</small></span></a>
+  <a class="launch" href="shortcuts://run-shortcut?name=Open%20Philips%20Hue"><span class="icon">✦</span><span><b>Philips Hue</b><small>Lighting and scenes</small></span></a>
+  <a class="launch" href="shortcuts://run-shortcut?name=Open%20SmartThings"><span class="icon">▣</span><span><b>Samsung SmartThings</b><small>Televisions and devices</small></span></a>
+  <a class="launch" href="shortcuts://run-shortcut?name=Open%20UniFi%20Protect"><span class="icon">◉</span><span><b>UniFi Protect</b><small>Live camera and recordings</small></span></a>
+  <p class="note">These are app-launch buttons, not live device controls. Each button needs a matching iPad Shortcut configured to open its app.</p>
+ </section>
+</main>
+<div class="footer">HOME CONTROL · FAMILY ROOM DASHBOARD</div>
+<script>
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'});}
+tick();setInterval(tick,15000);
+</script>
+</body>
+</html>
